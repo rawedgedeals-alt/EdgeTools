@@ -87,7 +87,7 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 <li>Delivered ready to post in 48–72 hours</li>
 <li>One revision included</li>
 </ul>
-<a class="btn btn-primary" href="#order" data-package="Single Promo Reel — $79">Order — $79</a>
+<a class="btn btn-primary" href="https://rawedgegrowthstudio.gumroad.com/l/single-promo-reel">Buy on Gumroad — $79</a>
 </section>
 <section class="pkg featured">
 <div class="tag">Best value</div>
@@ -101,7 +101,7 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 <li>Delivered ready to post, 48–72 hours per reel</li>
 <li>One revision included per reel</li>
 </ul>
-<a class="btn btn-primary" href="#order" data-package="4-Reel Pack — $249">Order — $249</a>
+<a class="btn btn-primary" href="https://rawedgegrowthstudio.gumroad.com/l/4-reel-pack">Buy on Gumroad — $249</a>
 </section>
 <section class="pkg">
 <div class="tag">On camera</div>
@@ -116,7 +116,7 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 <li>Delivered ready to post in 48–72 hours</li>
 <li>One revision included</li>
 </ul>
-<a class="btn btn-primary" href="#order" data-package="Talking Presenter Reel — $129">Order — $129</a>
+<a class="btn btn-primary" href="https://rawedgegrowthstudio.gumroad.com/l/talking-presenter-reel">Buy on Gumroad — $129</a>
 </section>
 </div>
 
@@ -142,15 +142,15 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 
 <h2>How it works</h2>
 <div class="steps">
-<section class="step-card"><span class="step-num">1</span><h3>Order</h3><p>Pick a package and send the order form below. We reply with payment details and confirm your slot.</p></section>
+<section class="step-card"><span class="step-num">1</span><h3>Buy</h3><p>Pick a package and check out on Gumroad. Then send your business details with the form below — or just reply to your Gumroad receipt email.</p></section>
 <section class="step-card"><span class="step-num">2</span><h3>Tell us the offer</h3><p>Your business name, what you want to promote, and your logo or photos if you have them. No logo? No problem — we build the end card from your business name.</p></section>
 <section class="step-card"><span class="step-num">3</span><h3>Post it</h3><p>Your reel lands in your inbox as a ready-to-post MP4 with cover image and caption, 48–72 hours after we have your details. One revision included if something needs adjusting.</p></section>
 </div>
 
 <div class="note"><strong>Straight talk on results:</strong> we sell the craft, not invented numbers. No guaranteed views, no guaranteed sales, no fake testimonials — anyone promising you viral is lying to you. What you get is a sharp, professional reel, made fast, at a flat price.</div>
 
-<h2 id="order">Order your reel</h2>
-<p class="section-sub">Send this form and we'll reply with payment details and your delivery slot. Nothing is charged until you confirm.</p>
+<h2 id="order">After you buy: send your business details</h2>
+<p class="section-sub">Checkout happens on Gumroad. Once you've bought your package, send this form with your business details so we can start production — or reply to your Gumroad receipt email instead. Either way works.</p>
 <section class="panel">
 <form action="https://formsubmit.co/rawedgedeals@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="GROWTH STUDIO ORDER">
@@ -173,7 +173,7 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 <textarea id="promote" name="promote" required maxlength="1000" placeholder="Example: Weekend special — free estimates on bathroom remodels. Serving the Dallas area. Call or text to book."></textarea>
 <label for="assets">Link to your logo or photos (optional)</label>
 <input id="assets" name="assets" maxlength="300" placeholder="Google Drive / Dropbox link, or leave blank and we'll ask by email">
-<button class="btn btn-primary" type="submit">Send my order</button>
+<button class="btn btn-primary" type="submit">Send my details</button>
 </form>
 </section>
 
@@ -184,19 +184,15 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 <li><strong>Your materials:</strong> you provide your business name, the offer, and logo/photos if you have them. Only send material you have the right to use.</li>
 <li><strong>Rights:</strong> you keep full rights to use the delivered video for your business. Music is original to the reel — no licensed-track takedown risk.</li>
 <li><strong>No promises we can't keep:</strong> we don't guarantee views, followers or sales, and we don't publish fake testimonials or invented results. Ever.</li>
-<li><strong>Payment:</strong> flat price per package, confirmed by email before work starts. Nothing is charged from this form.</li>
+<li><strong>Payment:</strong> flat price per package, paid at checkout on Gumroad. Production starts once we have your business details from the form above or your receipt-email reply.</li>
 </ul>
 </main>
 <footer>© 2026 WHATIF · RawEdge Growth Studio · <a href="./">Explore more software</a> · <a href="./privacy.html">Privacy &amp; disclosures</a></footer>
 <script>
 (function(){
-var select=document.getElementById("package");
-document.querySelectorAll("[data-package]").forEach(function(btn){
-btn.addEventListener("click",function(){select.value=btn.getAttribute("data-package");});
-});
 if(new URLSearchParams(location.search).get("ordered")==="1"){
 var note=document.createElement("div");note.className="note";
-note.innerHTML="<strong>Order received.</strong> We'll reply by email with payment details and your delivery slot.";
+note.innerHTML="<strong>Details received.</strong> We'll confirm by email, and your reel lands within 48–72 hours of us having everything we need.";
 document.querySelector(".hero").appendChild(note);
 }
 })();
