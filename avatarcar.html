@@ -62,6 +62,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .note{margin-top:26px;border:1px solid #235e56;background:#0d2b29;border-radius:14px;padding:18px 20px;color:#c3ebdc;font-size:15px}.note strong{color:#83f9c6}
 .terms{color:var(--sub);font-size:14px;max-width:860px}.terms li{margin:7px 0}
 footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:center;font-size:12px}footer a{color:#9dfbdd}
+.order-wrap{border:2px solid transparent;border-radius:22px;background:linear-gradient(#0d1b2e,#0d1b2e) padding-box,linear-gradient(120deg,#2affb0,#6fddff,#c792ff,#ff7ad9,#2affb0) border-box;padding:clamp(20px,3.5vw,36px);box-shadow:0 24px 70px #0009}
+.order-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:start}
+.order-title{margin-top:0;background:linear-gradient(100deg,#fff,#9dfbdd 35%,#6fddff 60%,#e3b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pay-card{position:sticky;top:18px;border:1px solid #37cd9666;background:#0a1626;border-radius:18px;padding:22px}
+.step-line{display:flex;gap:12px;align-items:flex-start;margin:14px 0;color:#c7d9e6;font-size:15px}
+.step-line b{color:#fff}
+@media(max-width:900px){.order-grid{grid-template-columns:1fr}.pay-card{position:static}}
 @media(max-width:900px){.hero,.builder,.steps{grid-template-columns:1fr}.summary{position:static}.row3{grid-template-columns:1fr 1fr}.demo{max-width:320px}}
 </style>
 </head>
@@ -74,7 +81,8 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 <h1>Your avatar. Your dream car. <em>One reel.</em></h1>
 <p>Spec it like a real build — year, make, model, paint, wheels, stance, underglow — put your avatar in it, and we deliver a ready-to-post reel of your AvatarCar within the hour. <strong>$14.99 flat.</strong></p>
 <div class="pills"><span>$14.99 PER BUILD</span><span>SAME-HOUR DELIVERY</span><span>ONE REVISION</span><span>YOUR TRACK, YOUR POST</span></div>
-<p style="margin-top:20px"><a class="btn btn-primary" href="#builder" style="max-width:340px">Start my build</a></p>
+<p style="margin-top:20px"><a class="btn btn-primary" href="#order" style="max-width:340px">Order mine — $14.99</a></p>
+<p class="micro">One spot: pay, type exactly what you want — car, background, your clothes, music vibe, every detail — and send it. Delivered within the hour.</p>
 </div>
 <figure class="demo">
 <img src="./assets/avatarcar/demo-excursion.jpg" alt="Demo AvatarCar build: all-white lowered Ford Excursion, blacked-out windows, blue underglow, 26-inch chrome and white 5-blade wheels at night">
@@ -143,36 +151,50 @@ footer{padding:21px 5%;border-top:1px solid #ffffff25;color:#a0b4c3;text-align:c
 <div class="price">$14.99 <small>one-time</small></div>
 <p class="micro">Ready-to-post vertical reel + cover image, delivered by email within the hour of us having your spec and selfie. One revision included.</p>
 <p style="margin:18px 0 0"><a class="btn btn-primary" id="buyBtn" href="https://rawedgegrowthstudio.gumroad.com/l/avatarcar-builder" target="_blank" rel="noopener">Build mine — $14.99</a></p>
-<p class="micro"><strong>How ordering works:</strong> 1) Pay on Gumroad. 2) Come back and send the spec form below. 3) Reply to your receipt email with a clear selfie — that's what your avatar is built from.</p>
+<p class="micro"><strong>How ordering works:</strong> use the one order spot below — pay $14.99, type exactly what you want, hit send, then email your selfie. That's it.</p>
 <p class="micro"><strong>Music:</strong> your reel arrives music-free on purpose, so you can add your own track inside TikTok or YouTube where it's licensed. Your song, your post, no copyright strikes.</p>
 </aside>
 </div>
 
-<h2>After you pay: send your spec</h2>
-<p class="section-sub">Pay first on Gumroad, then send this form — your build spec fills in automatically. Then reply to your Gumroad receipt email with a clear selfie (face and shoulders, good light). Production starts when we have payment, spec, and selfie.</p>
-<section class="panel" style="max-width:760px">
-<form action="https://formsubmit.co/rawedgedeals@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="AVATARCAR ORDER">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://discoverwhatif.com/avatarcar.html?ordered=1">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<label for="name">Your name</label>
-<input id="name" name="name" required maxlength="80" autocomplete="name" placeholder="Your name">
-<label for="email">Email for delivery</label>
-<input id="email" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="you@example.com">
-<label for="spec">Your build spec</label>
-<textarea id="spec" name="build_spec" required maxlength="1200" readonly></textarea>
-<label for="notes">Notes (optional)</label>
-<textarea id="notes" name="notes" maxlength="600" placeholder="Anything we should know about your build"></textarea>
-<button class="btn btn-primary" type="submit" style="margin-top:22px">Send my spec</button>
-<p class="micro">Then reply to your Gumroad receipt email with your selfie. No selfie, no avatar — we can't start without it.</p>
+<h2 id="order">Order here — one spot, that's it</h2>
+<p class="section-sub">No hunting around. Pay $14.99, type exactly what you want down to the smallest detail, hit send. We build it and deliver your reel within the hour of having payment, your details, and your selfie.</p>
+<section class="order-wrap" aria-label="AvatarCar order form">
+<div class="order-grid">
+<form id="orderForm" autocomplete="on" novalidate>
+<div class="row">
+<div><label for="oName">Your name</label><input id="oName" name="name" required maxlength="80" autocomplete="name" placeholder="Your name"></div>
+<div><label for="oEmail">Email for delivery</label><input id="oEmail" name="email" type="email" required maxlength="140" autocomplete="email" placeholder="you@example.com"></div>
+</div>
+<label for="oCar">Your car — year, make, model, color, wheels, stance, glow…</label>
+<textarea id="oCar" name="car" required maxlength="600" placeholder="Example: 2005 Ford Excursion, pearl white gloss, lowered, blacked-out windows, blue underglow, 26-inch chrome and white 5-blade wheels"></textarea>
+<label for="oBackground">Background scene — where is it?</label>
+<textarea id="oBackground" name="background" required maxlength="600" placeholder="Example: neon city street at night, wet pavement, skyline behind it — or beach sunset, desert road, your hometown main street…"></textarea>
+<label for="oOutfit">You — clothes you want on, hairstyle, pose</label>
+<textarea id="oOutfit" name="outfit" maxlength="600" placeholder="Example: black hoodie, jeans, white sneakers, sunglasses, short fade and trimmed beard, leaning on the driver door, arms crossed"></textarea>
+<label for="oMusic">Music vibe</label>
+<input id="oMusic" name="music_vibe" maxlength="200" placeholder="Example: hard trap / 808s, old-school hip-hop, country, EDM — your reel arrives music-free so you add your exact track in-app">
+<label for="oDetails">Every other detail — down to the simplest thing</label>
+<textarea id="oDetails" name="details" maxlength="1200" placeholder="Interior color, system in the back, smoke, rain, camera angle, text on screen, anything. If you can picture it, type it — we build from exactly this."></textarea>
+<p class="micro"><strong>Your selfie:</strong> after you pay and send this, email a clear selfie (face and shoulders, good light) to <a href="mailto:rawedgegrowthstudio@gmail.com" style="color:#9dfbdd">rawedgegrowthstudio@gmail.com</a> — or just reply to your Gumroad receipt email with it attached. That's what your avatar is built from. No selfie, no avatar — we can't start without it.</p>
 </form>
+<aside class="pay-card" aria-label="Pay and send">
+<div class="tag" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:900">AVATARCAR REEL</div>
+<div class="price">$14.99 <small>one-time</small></div>
+<div class="step-line"><span class="step-num">1</span><span><b>Pay</b> — secure Gumroad checkout.</span></div>
+<a class="btn btn-primary" href="https://rawedgegrowthstudio.gumroad.com/l/avatarcar-builder" target="_blank" rel="noopener">Pay $14.99 on Gumroad</a>
+<div class="step-line"><span class="step-num">2</span><span><b>Send your details</b> — type them on the left, then hit this. It opens a ready-to-send email to us with everything filled in.</span></div>
+<button class="btn btn-primary" type="button" id="sendDetails">Send my details</button>
+<button class="btn" type="button" id="copyDetails">Copy my details instead</button>
+<p class="micro" id="orderMsg" role="status" aria-live="polite"></p>
+<div class="step-line"><span class="step-num">3</span><span><b>Email your selfie</b> to rawedgegrowthstudio@gmail.com. Your reel lands <b>within the hour</b> of us having payment, details, and selfie. One revision included.</span></div>
+</aside>
+</div>
 </section>
 
 <h2>How it works</h2>
 <div class="steps">
-<section class="step-card"><span class="step-num">1</span><h3>Spec it</h3><p>Build your AvatarCar above — car, paint, wheels, stance, glow, outfit. Pay $14.99 on Gumroad.</p></section>
-<section class="step-card"><span class="step-num">2</span><h3>Send spec + selfie</h3><p>Submit the form, then reply to your receipt email with a clear selfie. That's your avatar's face.</p></section>
+<section class="step-card"><span class="step-num">1</span><h3>Pay + type it</h3><p>One order spot above: pay $14.99 on Gumroad, type your car, background, clothes, music vibe and every detail, hit send.</p></section>
+<section class="step-card"><span class="step-num">2</span><h3>Email your selfie</h3><p>Send a clear selfie to rawedgegrowthstudio@gmail.com. That's your avatar's face.</p></section>
 <section class="step-card"><span class="step-num">3</span><h3>Post it</h3><p>Your reel and cover land by email within the hour. Add your track in-app and post it with #AvatarCar.</p></section>
 </div>
 
@@ -212,21 +234,58 @@ function specText(){
  if(val("extra"))parts.push(val("extra"));
  return parts.filter(Boolean).join(" · ");
 }
+var orderDirty={};
+["oCar","oOutfit","oDetails"].forEach(function(id){
+ document.getElementById(id).addEventListener("input",function(){orderDirty[id]=true});
+});
 function update(){
  var t=specText();
  document.getElementById("specSummary").textContent=t;
- document.getElementById("spec").value=t;
+ if(!orderDirty.oCar)document.getElementById("oCar").value=t;
+ if(!orderDirty.oOutfit)document.getElementById("oOutfit").value=state.outfit+" outfit"+(val("hair")?" — "+val("hair"):"");
+ if(!orderDirty.oDetails&&val("extra"))document.getElementById("oDetails").value=val("extra");
 }
+function orderText(){
+ return "AVATARCAR ORDER — $14.99\n\n"+
+ "Name: "+val("oName")+"\n"+
+ "Delivery email: "+val("oEmail")+"\n\n"+
+ "MY CAR:\n"+val("oCar")+"\n\n"+
+ "BACKGROUND SCENE:\n"+val("oBackground")+"\n\n"+
+ "ME — CLOTHES / LOOK / POSE:\n"+(val("oOutfit")||"(not specified)")+"\n\n"+
+ "MUSIC VIBE:\n"+(val("oMusic")||"(not specified)")+"\n\n"+
+ "EVERY OTHER DETAIL:\n"+(val("oDetails")||"(none)")+"\n\n"+
+ "I paid / am paying $14.99 on Gumroad (AvatarCar Builder). My selfie is attached or coming in a separate email to rawedgegrowthstudio@gmail.com.";
+}
+function orderValid(){
+ var msg=document.getElementById("orderMsg");
+ var missing=[];
+ if(!val("oName"))missing.push("your name");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("oEmail")))missing.push("a valid delivery email");
+ if(!val("oCar"))missing.push("your car");
+ if(!val("oBackground"))missing.push("your background scene");
+ if(missing.length){msg.textContent="Almost — add "+missing.join(", ")+" first.";return false}
+ msg.textContent="";return true;
+}
+document.getElementById("sendDetails").addEventListener("click",function(){
+ if(!orderValid())return;
+ var subject="AVATARCAR ORDER — "+val("oName");
+ window.location.href="mailto:rawedgegrowthstudio@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(orderText());
+ document.getElementById("orderMsg").textContent="Your email app should open with everything filled in — just hit send, attach your selfie if you can, and you're done.";
+});
+document.getElementById("copyDetails").addEventListener("click",function(){
+ if(!orderValid())return;
+ var msg=document.getElementById("orderMsg");
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(orderText()).then(function(){
+   msg.textContent="Copied. Paste it into an email to rawedgegrowthstudio@gmail.com and attach your selfie.";
+  },function(){msg.textContent="Copy didn't work here — use Send my details instead."});
+ }else{msg.textContent="Copy isn't available here — use Send my details instead."}
+});
 ["year","make","model","colorName","finish","wheelSize","wheelFinish","hair","extra"].forEach(function(id){
  document.getElementById(id).addEventListener("input",update);
  document.getElementById(id).addEventListener("change",update);
 });
 update();
-if(new URLSearchParams(location.search).get("ordered")==="1"){
- var note=document.createElement("div");note.className="note";
- note.innerHTML="<strong>Spec received.</strong> Now reply to your Gumroad receipt email with a clear selfie — your reel lands within the hour of us having payment, spec, and selfie.";
- document.querySelector(".hero").appendChild(note);
-}
 })();
 </script>
 </body></html>
